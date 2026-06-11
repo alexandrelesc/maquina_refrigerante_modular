@@ -49,11 +49,13 @@ module tb_vending_top;
         rst = 0;
 
         // Compra de Guaraná
-        inserir_moeda();
-        inserir_moeda();
-        inserir_moeda();
         chave_sabor = 2'b01;
-        #30;
+        
+        inserir_moeda();
+        inserir_moeda();
+        inserir_moeda();
+
+        @(posedge clk);
 
         if (motor_guarana)
             $display("OK: Guarana entregue.");
